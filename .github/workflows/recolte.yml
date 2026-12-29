@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   recolte:
@@ -24,4 +25,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.csv
           git commit -m "maj donnees"
+          git pull --rebase
           git push
+      - name: Relancer la recolte
+        run: |
+          if [ "$(date +%Y%m%d)" -lt 20270105 ]; then
+            gh workflow run recolte.yml
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
